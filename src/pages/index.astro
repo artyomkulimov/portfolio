@@ -1,8 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import babylon from "../assets/art/fall-of-babylon.jpg";
-import pandemonium from "../assets/art/pandemonium.jpg";
-import wetMoon from "../assets/art/wet-moon-putney-road.jpg";
 import skyline from "../assets/previews/openline-skyline.webp";
 import IndexRow from "../components/IndexRow.astro";
 import OpenlineLockup from "../components/OpenlineLockup.astro";
@@ -58,15 +55,6 @@ const projects = [
     href: "https://examvault.app/",
   },
 ] as const;
-
-const paintings = [
-  { src: pandemonium, alt: "pandemonium, john martin, 1841" },
-  { src: babylon, alt: "the fall of babylon, john martin, 1819" },
-  {
-    src: wetMoon,
-    alt: "a wet moon, putney road, john atkinson grimshaw, 1886",
-  },
-];
 ---
 
 <BaseLayout>
@@ -108,27 +96,6 @@ const paintings = [
     <div class="rows">
       {projects.map((p) => <IndexRow {...p} />)}
     </div>
-  </section>
-
-  <section aria-labelledby="art">
-    <h2 class="hidden" id="art">art</h2>
-    <a class="art" href="https://art.artyomkulimov.com">
-      <span class="strip">
-        {paintings.map((p) => (
-            <Image
-              alt={p.alt}
-              src={p.src}
-              style={`--r: ${(p.src.width / p.src.height).toFixed(3)}`}
-              widths={[240, 480]}
-              sizes="(min-width: 640px) 200px, 30vw"
-            />
-          ))}
-      </span>
-      <span class="art-foot">
-        <span>art.artyomkulimov.com</span>
-        <span aria-hidden="true">↗</span>
-      </span>
-    </a>
   </section>
 </BaseLayout>
 
@@ -201,41 +168,6 @@ const paintings = [
   }
 
   .openline:hover :global(.word) {
-    color: var(--link);
-  }
-
-  .art {
-    display: block;
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .strip {
-    display: flex;
-    gap: 0.75rem;
-    height: 6rem;
-  }
-
-  .strip :global(img) {
-    flex: var(--r);
-    min-width: 0;
-    height: 100%;
-    object-fit: cover;
-    transition: filter 0.2s;
-  }
-
-  .art:hover .strip :global(img) {
-    filter: brightness(1.15);
-  }
-
-  .art-foot {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.75rem;
-    transition: color 0.15s;
-  }
-
-  .art:hover .art-foot {
     color: var(--link);
   }
 

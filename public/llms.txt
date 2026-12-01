@@ -1,6 +1,6 @@
 # Artyom Kulimov
 
-> Personal site of Artyom Kulimov, a developer. Current work, past projects and a link to a painting collection.
+> Personal site of Artyom Kulimov, a developer. Current work and past projects.
 
 ## Burst Control
 
@@ -15,4 +15,3 @@
 - [Home](https://artyomkulimov.com/): current work (Openline) and past projects
 - [tap.tm](https://artyomkulimov.com/showcase/taptm): real-estate mobile app
 - [Study Lens](https://artyomkulimov.com/showcase/study-lens): AI study companion
-- [Paintings](https://art.artyomkulimov.com): a small collection of paintings
