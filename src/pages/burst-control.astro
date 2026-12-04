@@ -111,9 +111,14 @@ const faq = [
 
 const author = {
   "@type": "Person",
+  "@id": new URL("/#me", site).toString(),
   name: "Artyom Kulimov",
   url: new URL("/", site).toString(),
-  sameAs: ["https://github.com/artyomkulimov", "https://x.com/artyomkulimov"],
+  sameAs: [
+    "https://github.com/artyomkulimov",
+    "https://x.com/artyomkulimov",
+    "https://www.linkedin.com/in/artyom-kulimov-7a5032265/",
+  ],
 };
 
 const jsonLd = [

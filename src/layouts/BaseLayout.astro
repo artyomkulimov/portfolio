@@ -8,7 +8,7 @@ import "../styles/global.css";
 
 interface Props {
   description?: string;
-  /** Use `title` as the whole <title>, without the " | artyom" suffix. */
+  /** Use `title` as the whole <title>, without the " | artyom kulimov" suffix. */
   exactTitle?: boolean;
   /** Structured data, rendered as JSON-LD in the head. */
   jsonLd?: object | object[];
@@ -18,15 +18,18 @@ interface Props {
 }
 
 const {
-  description = "developer",
+  description = "Artyom Kulimov, developer, working on connecting agents together.",
   exactTitle = false,
   jsonLd,
   ogImage = "/og.png",
   ogImageAlt = "artyom kulimov. working on connecting agents together. Above the name, the list of projects.",
-  title = "artyom",
+  title,
 } = Astro.props;
+// The full name goes in every title: with only "artyom" there, search engines
+// had nothing tying the site to the surname.
+const siteName = "artyom kulimov";
 const pageTitle =
-  exactTitle || title === "artyom" ? title : `${title} | artyom`;
+  exactTitle && title ? title : [title, siteName].filter(Boolean).join(" | ");
 const site = Astro.site ?? Astro.url.origin;
 const canonicalUrl = new URL(Astro.url.pathname, site).toString();
 const ogImageUrl = new URL(ogImage, site).toString();
@@ -64,7 +67,7 @@ const ogImageUrl = new URL(ogImage, site).toString();
     <meta property="og:title" content={pageTitle}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonicalUrl}>
-    <meta property="og:site_name" content="artyom">
+    <meta property="og:site_name" content="Artyom Kulimov">
     <meta property="og:locale" content="en_US">
     <meta property="og:type" content="website">
     <meta property="og:image" content={ogImageUrl}>

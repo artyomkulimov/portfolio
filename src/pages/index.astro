@@ -55,9 +55,41 @@ const projects = [
     href: "https://examvault.app/",
   },
 ] as const;
+
+// Tells search engines this site is a person called Artyom Kulimov and which
+// profiles are theirs, so the name stops being read as a typo.
+const site = "https://artyomkulimov.com/";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Artyom Kulimov",
+    alternateName: "artyomkulimov.com",
+    url: site,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: site,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${site}#me`,
+      name: "Artyom Kulimov",
+      givenName: "Artyom",
+      familyName: "Kulimov",
+      url: site,
+      jobTitle: "Developer",
+      sameAs: [
+        "https://github.com/artyomkulimov",
+        "https://x.com/artyomkulimov",
+        "https://www.linkedin.com/in/artyom-kulimov-7a5032265/",
+      ],
+    },
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
   <section aria-labelledby="about">
     <h2 class="hidden" id="about">about</h2>
     <p class="intro">developer, working on connecting agents together.</p>
